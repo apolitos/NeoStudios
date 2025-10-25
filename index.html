@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoStudios Education Portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300BFFF' /%3E%3Cstop offset='100%25' stop-color='%2300FFFF' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23grad)' d='M50,0 L61.8,38.2 L100,38.2 L68.2,61.8 L78.2,100 L50,78.2 L21.8,100 L31.8,61.8 L0,38.2 L38.2,38.2 Z' stroke='%2300D9FF' stroke-width='4' /%3E%3C/svg%3E" /> 
+
+  <style>
+    /* --------------------------------------------------------
+      PARTE 1 – ESTRUTURA BASE E TELA DE INTRODUÇÃO
+      -------------------------------------------------------- */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: #00d9ff;
+      color: #000;
+    }
+
+    /* ----------  animações de entrada  ---------- */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        text-shadow: 0 0 25px #00d9ff, 0 0 60px #00d9ff;
+      }
+      50% {
+        text-shadow: 0 0 10px #0099cc, 0 0 25px #0099cc;
+      }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----------  TELA DE INTRODUÇÃO  ---------- */
+    #intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #000 60%, #010a1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .logo {
+      font-size: 4.8em;
+      color: #00d9ff;
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px #00d9ff, 0 0 60px #00d9ff;
+      animation: glow 3s infinite ease-in-out;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 1.2em;
+      color: rgba(0, 200, 255, 0.8);
+      letter-spacing: 2px;
+    }
+
+    .enter-btn {
+      margin-top: 60px;
+      background: transparent;
+      border: 2px solid #00d9ff;
+      color: #00d9ff;
+      padding: 14px 32px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1.05em;
+      transition: all 0.3s ease;
+    }
+
+    .enter-btn:hover {
+      background: #00d9ff;
+      color: #000;
+      box-shadow: 0 0 20px #00d9ff, 0 0 50px #00d9ff;
+    }
+
+    /* ----------  PORTAL DEPOIS DA INTRO  ---------- */
+    #portal {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+      padding-bottom: 60px;
+    }
+
+    #portal.active {
+      display: block;
+      opacity: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(to right, #000, #001020);
+      border-bottom: 2px solid #00d9ff;
+      box-shadow: 0 0 20px rgba(0,217,255,0.2);
+    }
+
+    header h1 {
+      font-size: 2.6em;
+      color: #00d9ff;
+      text-shadow: 0 0 20px #00d9ff;
+      animation: fadeSlide 1s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 25px;
+      gap: 10px;
+    }
+
+    nav button {
+      background: transparent;
+      border: 2px solid #00d9ff;
+      color: #00d9ff;
+      padding: 10px 22px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav button:hover {
+      background: #00d9ff;
+      color: #000;
+      box-shadow: 0 0 15px #00d9ff;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(0, 217, 255, 0.3);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9em;
+    }
+
+    footer span {
+      color: #00d9ff;
+    }
+    
+    /* Estilos do Átomo Interativo */
+    .orbit {
+      position:absolute;
+      border:1px dashed #00baff;
+      border-radius:50%;
+      animation:spin 8s linear infinite;
+      transform-origin:center;
+    }
+    .orbit::before {
+      content:'';
+      position:absolute;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#00ffff;
+      top:-5px; left:50%;
+      transform:translateX(-50%);
+      box-shadow:0 0 10px #00ffff;
+    }
+    .orbit1 {width:80px;height:80px;top:60px;left:60px;}
+    .orbit2 {width:120px;height:120px;top:40px;left:40px;animation-duration:10s;}
+    .orbit3 {width:160px;height:160px;top:20px;left:20px;animation-duration:14s;}
+    @keyframes spin {from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  </style>
+</head>
+<body>
+
+  <div id="intro">
+    <h1 class="logo">NeoStudios</h1>
+    <p class="subtitle">Education Portal</p>
+    <button class="enter-btn" onclick="enterPortal()">Entrar no Portal</button>
+  </div>
+
+  <div id="portal">
+    <header>
+      <h1>Portal Educacional – NeoStudios</h1>
+      <nav id="mainNav">
+        </nav>
+    </header>
+
+    <main id="mainContent">
+      </main>
+
+    <footer>
+      Criado por <span>NeoStudios</span> © 2025 – Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <script>
+    // ----------  scripts básicos da introdução  ----------
+    function enterPortal() {
+      const intro = document.getElementById('intro');
+      const portal = document.getElementById('portal');
+      intro.style.opacity = '0';
+      setTimeout(() => {
+        intro.style.display = 'none';
+        portal.classList.add('active');
+      }, 1000);
+    }
+  </script>
+
+  <script>
+    /* --------------------------------------------------------
+      PARTE 2 – CONTEÚDO INTERATIVO DO PORTAL (COM QUIZ EM TODAS AS SEÇÕES)
+      -------------------------------------------------------- */
+
+    const mainNav = document.getElementById('mainNav');
+    const mainContent = document.getElementById('mainContent');
+
+    const secoes = [
+      { nome: "Ensino Fundamental", id: "fundamental" },
+      { nome: "Neurociência", id: "neuro" },
+      { nome: "Espaço", id: "espaco" },
+      { nome: "Área do Professor", id: "professor" }
+    ];
+
+    // cria os botões do topo
+    secoes.forEach(sec => {
+      const btn = document.createElement('button');
+      btn.textContent = sec.nome;
+      btn.onclick = () => mostrarSecao(sec.id);
+      mainNav.appendChild(btn);
+    });
+
+    /* ---------- estrutura de perguntas para o Quiz (16+ por matéria/categoria) ---------- */
+    const perguntasQuiz = {
+      matematica: [
+        { q: "Quanto é $12 \\times 8$?", a: ["80","96","108","112"], c: 1 },
+        { q: "O número 27 é múltiplo de:", a: ["2","3","4","5"], c: 1 },
+        { q: "Qual a área de um quadrado de lado 5?", a: ["10","20","25","30"], c: 2 },
+        { q: "O valor de $\\sqrt{81}$ é:", a: ["6","7","8","9"], c: 3 },
+        { q: "Qual o resultado de $1/4 + 1/2$?", a: ["1/4","2/6","3/4","1"], c: 2 },
+        { q: "Quantos lados tem um hexágono?", a: ["5","6","7","8"], c: 1 },
+        { q: "O que é 20% de 50?", a: ["5","10","15","20"], c: 1 },
+        { q: "Qual o próximo número: 1, 4, 9, 16, ...?", a: ["20","25","30","36"], c: 1 },
+        { q: "Quanto é $5^3$?", a: ["15","25","100","125"], c: 3 },
+        { q: "Em 1000, o algarismo 1 representa:", a: ["Unidade","Dezena","Centena","Unidade de Milhar"], c: 3 },
+        { q: "A soma dos ângulos internos de um triângulo é:", a: ["90°","180°","270°","360°"], c: 1 },
+        { q: "Se $3x = 21$, qual o valor de $x$?", a: ["5","6","7","8"], c: 2 },
+        { q: "O que é um número primo?", a: ["Divisível por 3","Divisível por 5","Divisível por 1 e por ele mesmo","Número ímpar"], c: 2 },
+        { q: "Qual é o maior divisor de 15, exceto ele mesmo?", a: ["3","5","10","14"], c: 1 },
+        { q: "Um triângulo com todos os lados iguais é:", a: ["Escaleno","Isósceles","Retângulo","Equilátero"], c: 3 },
+        { q: "A representação decimal de $1/8$ é:", a: ["0.125","0.25","0.5","0.8"], c: 0 },
+        { q: "O dobro de 35 menos 10 é:", a: ["50","60","70","80"], c: 1 }
+      ],
+      portugues: [
+        { q: "Qual é o sujeito da frase 'Os alunos estudam muito'?", a: ["alunos","estudam","muito","os"], c: 0 },
+        { q: "Em 'ele correu rapidamente', o termo 'rapidamente' é:", a: ["verbo","adjetivo","advérbio","substantivo"], c: 2 },
+        { q: "Qual a classificação da palavra 'girassol'?", a: ["Primitiva","Derivada","Composta","Simples"], c: 2 },
+        { q: "O plural de 'cão' é:", a: ["cãos","cãis","cães","cãeses"], c: 2 },
+        { q: "Qual o pretérito perfeito do verbo 'fazer' (1ª pessoa)?", a: ["eu fazia","eu fiz","eu farei","eu faço"], c: 1 },
+        { q: "Identifique o pronome demonstrativo:", a: ["Eu","Tu","Aquele","Nosso"], c: 2 },
+        { q: "O que é uma onomatopeia?", a: ["Palavra com muitos significados","Figura de linguagem que imita sons","Tipo de interjeição","Verbo de ligação"], c: 1 },
+        { q: "Qual a função do adjetivo?", a: ["Indicar ação","Ligar termos","Qualificar o substantivo","Substituir o nome"], c: 2 },
+        { q: "Em qual opção há erro de concordância?", a: ["As moças estão felizes.","Faz anos que não o vejo.","Houveram muitos problemas.","Eles disseram sim."], c: 2 },
+        { q: "Qual o sinônimo de 'efêmero'?", a: ["Duradouro","Breve","Eterno","Constante"], c: 1 },
+        { q: "Qual figura de linguagem é 'O sol beijava o mar'?", a: ["Metáfora","Hipérbole","Personificação","Ironia"], c: 2 },
+        { q: "A palavra 'exceção' é escrita com:", a: ["ss","ç","sç","x"], c: 1 },
+        { q: "Verbo transitivo direto precisa de:", a: ["Objeto indireto","Preposição","Objeto direto","Predicativo"], c: 2 },
+        { q: "Acentuação correta de uma palavra paroxítona terminada em ditongo:", a: ["Café","Táxi","História","Pé"], c: 2 },
+        { q: "O 'porquê' usado no final de frase é escrito como:", a: ["Por que","Por quê","Porque","Porquê"], c: 1 },
+        { q: "Qual o conectivo de oposição?", a: ["Portanto","E","Contudo","Assim"], c: 2 },
+        { q: "O oposto de 'otimismo' é:", a: ["Tristeza","Pessimismo","Felicidade","Alegria"], c: 1 }
+      ],
+      ciencias: [
+        { q: "A água ferve a quantos graus Celsius?", a: ["0","50","100","200"], c: 2 },
+        { q: "Qual órgão é responsável por bombear sangue?", a: ["Cérebro","Pulmão","Coração","Estômago"], c: 2 },
+        { q: "Qual o processo de produção de energia nas plantas?", a: ["Respiração","Fotossíntese","Transpiração","Osmose"], c: 1 },
+        { q: "Qual o planeta mais próximo do Sol?", a: ["Vênus","Marte","Mercúrio","Terra"], c: 2 },
+        { q: "O esqueleto humano adulto tem quantos ossos?", a: ["106","206","306","406"], c: 1 },
+        { q: "Qual o gás essencial para a respiração?", a: ["Nitrogênio","Hélio","Oxigênio","Dióxido de Carbono"], c: 2 },
+        { q: "O $\\text{H}_{2}\\text{O}$ é a fórmula da:", a: ["Álcool","Sal","Água","Açúcar"], c: 2 },
+        { q: "Onde o alimento é transformado em energia?", a: ["Mitocôndria","Núcleo","Ribossomo","Membrana"], c: 0 },
+        { q: "Qual a camada mais externa da Terra?", a: ["Manto","Núcleo","Crosta","Astenosfera"], c: 2 },
+        { q: "Um réptil que troca de pele é:", a: ["Cachorro","Cobra","Pássaro","Peixe"], c: 1 },
+        { q: "A força que nos mantém no chão é:", a: ["Força Nuclear","Eletromagnetismo","Gravidade","Atrito"], c: 2 },
+        { q: "As plantas absorvem água por onde?", a: ["Folhas","Flores","Raízes","Tronco"], c: 2 },
+        { q: "Qual a menor parte da matéria?", a: ["Molécula","Célula","Átomo","Tecido"], c: 2 },
+        { q: "O que causa a maré alta?", a: ["Vento","Chuvas","Atração da Lua","Rotação da Terra"], c: 2 },
+        { q: "Animais que se alimentam de outros animais são:", a: ["Herbívoros","Onívoros","Carnívoros","Detritívoros"], c: 2 },
+        { q: "A unidade básica de todo ser vivo é:", a: ["Órgão","Tecido","Célula","Sistema"], c: 2 },
+        { q: "Qual a temperatura normal do corpo humano (aproximadamente)?", a: ["35°C","37°C","39°C","41°C"], c: 1 }
+      ],
+      historia: [
+        { q: "Quem foi o primeiro imperador do Brasil?", a: ["Dom Pedro I","Dom Pedro II","Getúlio Vargas","Tiradentes"], c: 0 },
+        { q: "Em que ano o Brasil foi 'descoberto' pelos portugueses?", a: ["1492","1500","1520","1600"], c: 1 },
+        { q: "O período da escravidão no Brasil foi encerrado pela Lei:", a: ["Sexagenário","Eusébio de Queirós","Aurea","Ventre Livre"], c: 2 },
+        { q: "Qual civilização antiga construiu as Pirâmides de Gizé?", a: ["Romanos","Gregos","Egípcios","Maias"], c: 2 },
+        { q: "Quem liderou a Revolução Francesa?", a: ["Júlio César","Napoleão Bonaparte","Maria Antonieta","Luis XVI"], c: 1 },
+        { q: "A Idade Média terminou com a Queda de qual cidade?", a: ["Roma","Atenas","Constantinopla","Jerusalém"], c: 2 },
+        { q: "Qual país construiu o Muro de Berlim?", a: ["França","EUA","Alemanha Oriental","URSS"], c: 2 },
+        { q: "O Renascimento ocorreu após qual período?", a: ["Idade Antiga","Idade Moderna","Idade Contemporânea","Idade Média"], c: 3 },
+        { q: "Quem assinou a Proclamação da República no Brasil?", a: ["Tiradentes","Princesa Isabel","Marechal Deodoro da Fonseca","Getúlio Vargas"], c: 2 },
+        { q: "Em que ano começou a Primeira Guerra Mundial?", a: ["1910","1914","1918","1939"], c: 1 },
+        { q: "O Homo Sapiens pertence a qual período histórico?", a: ["Pré-História","Idade Antiga","Idade Média","Idade Moderna"], c: 0 },
+        { q: "Qual foi a capital do Brasil antes de Brasília?", a: ["São Paulo","Salvador","Rio de Janeiro","Recife"], c: 2 },
+        { q: "Quem foi o principal líder da Inconfidência Mineira?", a: ["José Bonifácio","Dom João VI","Tiradentes","Zumbi"], c: 2 },
+        { q: "O que marcou o início da Idade Moderna?", a: ["Descobrimento da América","Revolução Francesa","Fim da Peste Negra","Queda de Roma"], c: 0 },
+        { q: "Qual evento é considerado o marco inicial do Cristianismo?", a: ["Nascimento de Maomé","Morte de Jesus Cristo","Invasão da Gália","Fundação de Roma"], c: 1 },
+        { q: "O Brasil tornou-se independente de qual país?", a: ["Espanha","França","Inglaterra","Portugal"], c: 3 },
+        { q: "Em qual continente surgiu a humanidade?", a: ["Ásia","Europa","América","África"], c: 3 }
+      ],
+      geografia: [
+        { q: "Qual é o maior oceano do mundo?", a: ["Atlântico","Índico","Pacífico","Ártico"], c: 2 },
+        { q: "Qual o maior país em extensão territorial?", a: ["Canadá","China","Rússia","Brasil"], c: 2 },
+        { q: "Qual linha imaginária divide a Terra em Norte e Sul?", a: ["Meridiano de Greenwich","Trópico de Câncer","Linha do Equador","Círculo Polar Ártico"], c: 2 },
+        { q: "O Deserto do Saara está em qual continente?", a: ["Ásia","América do Sul","África","Europa"], c: 2 },
+        { q: "Qual o nome do ciclo de mudança da água?", a: ["Ciclo do ar","Ciclo do carbono","Ciclo do nitrogênio","Ciclo hidrológico"], c: 3 },
+        { q: "Qual o nome do ponto mais alto da Terra?", a: ["Monte Kilimanjaro","Monte Fuji","Monte Everest","Monte McKinley"], c: 2 },
+        { q: "O Brasil é banhado por qual oceano?", a: ["Pacífico","Índico","Atlântico","Antártico"], c: 2 },
+        { q: "O que são as placas tectônicas?", a: ["Camadas de solo","Grandes blocos que formam a crosta terrestre","Correntes marítimas","Tipos de montanhas"], c: 1 },
+        { q: "O que é o $\\text{P}\\,\\text{I}\\,\\text{B}$?", a: ["Produto Interno Bruto","Poder de Intercâmbio Brasileiro","População de Indígenas Brasileiros","Preço de Importação e Exportação"], c: 0 },
+        { q: "Qual o continente mais populoso?", a: ["América","Europa","África","Ásia"], c: 3 },
+        { q: "O que são coordenadas geográficas?", a: ["Símbolos de mapas","Rios e lagos","Linhas para localização (latitude e longitude)","Pontos cardeais"], c: 2 },
+        { q: "Qual a capital do Japão?", a: ["Seul","Pequim","Tóquio","Bangkok"], c: 2 },
+        { q: "O que causa os fusos horários?", a: ["Movimento de translação","Movimento de rotação da Terra","Movimento de precessão","Variação da gravidade"], c: 1 },
+        { q: "Uma região de clima frio e vegetação rasteira (musgos e líquens) é a:", a: ["Savana","Tundra","Floresta Equatorial","Deserto"], c: 1 },
+        { q: "Qual o país com a maior extensão de fronteira terrestre do mundo?", a: ["China","EUA","Rússia","Canadá"], c: 2 },
+        { q: "Qual o principal tipo de poluição nas grandes cidades?", a: ["Poluição hídrica","Poluição visual","Poluição sonora","Poluição atmosférica"], c: 3 },
+        { q: "O que é um arquipélago?", a: ["Um rio grande","Uma cadeia de montanhas","Um conjunto de ilhas","Uma floresta"], c: 2 }
+      ],
+      obmep: [
+        { q: "Se $A+B=10$ e $A-B=2$, quanto é $A \\cdot B$?", a: ["12","18","21","24"], c: 3 },
+        { q: "Um fazendeiro tem 100 galinhas e 100 porcos. Quantas pernas há no total?", a: ["200","400","600","800"], c: 1 },
+        { q: "Qual o número que, multiplicado por 5 e somado a 10, resulta em 50?", a: ["5","8","10","12"], c: 1 },
+        { q: "Se em um grupo 12 pessoas usam óculos e 20 não usam, quantas pessoas há no total?", a: ["28","30","32","34"], c: 2 },
+        { q: "Um relógio adianta 5 minutos a cada hora. Em 12 horas, quantos minutos adiantou?", a: ["30","60","90","120"], c: 0 },
+        { q: "Qual a metade de $2^{100}$?", a: ["$2^{50}$","$1^{100}$","$2^{99}$","$2^{500}$"], c: 2 },
+        { q: "Em uma prova de 20 questões, acertei 80%. Quantas errei?", a: ["2","4","6","8"], c: 1 },
+        { q: "O produto de três números consecutivos é 60. Qual a soma deles?", a: ["9","12","15","18"], c: 2 },
+        { q: "Se chover, o trânsito atrasa 15 minutos. Choveu 4 dias esta semana. Qual o atraso total?", a: ["1h","45 min","1h15min","1h30min"], c: 0 },
+        { q: "Qual o maior número de 4 algarismos diferentes?", a: ["9999","1234","9876","9870"], c: 2 },
+        { q: "Se 4 pintores pintam uma casa em 6 dias, quantos dias 8 pintores levariam (mesma velocidade)?", a: ["2","3","4","6"], c: 1 },
+        { q: "Se o lado de um triângulo equilátero é 6, qual seu perímetro?", a: ["12","18","24","36"], c: 1 },
+        { q: "Qual é o último algarismo de $7^{2025}$?", a: ["1","3","7","9"], c: 2 },
+        { q: "Qual o número mínimo de cores para pintar um mapa sem que regiões vizinhas tenham a mesma cor?", a: ["2","3","4","5"], c: 2 },
+        { q: "Quantos números pares de 2 algarismos existem?", a: ["40","45","50","90"], c: 2 },
+        { q: "Qual é o valor da expressão $20 - 2 \\times 5 + 3$?", a: ["13","15","18","23"], c: 2 },
+        { q: "Se um suco tem 20% de polpa de fruta, e 1 litro custa R$ 5,00, qual o custo da polpa?", a: ["R$ 0,50","R$ 1,00","R$ 1,50","R$ 2,00"], c: 1 }
+      ],
+      olitef: [
+        { q: "Qual a função do telhado em uma casa (Física)?", a: ["Decorar","Proteger da chuva","Isolamento térmico","Apoiar a estrutura"], c: 2 },
+        { q: "O que o termo 'sustentabilidade' representa (Geografia)?", a: ["Uso de tecnologia","Preservação do passado","Desenvolvimento que atende o presente sem comprometer o futuro","Reciclagem"], c: 2 },
+        { q: "Qual a principal causa do efeito estufa (Ciências)?", a: ["Aumento da camada de ozônio","Aumento de $\\text{CO}_2$ e outros gases na atmosfera","Chuvas ácidas","Desmatamento"], c: 1 },
+        { q: "Qual a sigla do gás natural veicular (Química)?", a: ["GNV","ETANOL","DIESEL","GASOLINA"], c: 0 },
+        { q: "Qual é a principal fonte de energia renovável no Brasil?", a: ["Carvão mineral","Gás natural","Hidrelétrica","Petróleo"], c: 2 },
+        { q: "O que são 'fontes limpas' de energia?", a: ["Caras","Que produzem resíduos","Que não produzem resíduos poluentes","Que usam combustíveis fósseis"], c: 2 },
+        { q: "O que é 'pegada ecológica' (Ecologia)?", a: ["Área necessária para sustentar o estilo de vida de uma população","Medida de poluição do ar","Rastro de animais em extinção","Quantidade de lixo produzida"], c: 0 },
+        { q: "Qual dos seguintes é um isolante térmico?", a: ["Ferro","Cobre","Isopor","Água"], c: 2 },
+        { q: "O termo 'reflorestamento' refere-se a:", a: ["Corte de árvores","Combate a incêndios","Plantio de árvores em áreas desmatadas","Criação de parques"], c: 2 },
+        { q: "Qual o principal agente erosivo em regiões desérticas?", a: ["Água","Gelo","Vento","Seres vivos"], c: 2 },
+        { q: "O que é o $\\text{P}\\text{N}\\text{R}\\text{H}$ (Recursos Hídricos)?", a: ["Programa Nacional de Reflorestamento Hídrico","Plano Nacional de Recursos Hídricos","Plano de Navios de Risco Hidrológico","Polícia Nacional de Repressão Hídrica"], c: 1 },
+        { q: "Qual a utilidade do vidro na sustentabilidade?", a: ["Não pode ser reciclado","É 100% reciclável","É tóxico","Demora pouco tempo para decompor"], c: 1 },
+        { q: "O que é biomassa?", a: ["Um tipo de gás","Massa de seres vivos","Combustível fóssil","Rochas"], c: 1 },
+        { q: "Qual a importância da camada de ozônio?", a: ["Aumenta o calor","Protege contra raios $\\text{UV}$","Atrasa o pôr do sol","Ajuda na respiração"], c: 1 },
+        { q: "O que significa $\\text{O}\\text{D}\\text{S}$ da ONU?", a: ["Organização de Desenvolvimento Sustentável","Objetivos de Desenvolvimento Sustentável","Organização para Desastres Solares","Obras de Despoluição de Saneamento"], c: 1 },
+        { q: "Qual dos materiais leva mais tempo para se decompor na natureza?", a: ["Papel","Plástico","Algodão","Metal"], c: 1 },
+        { q: "O que é um 'aterro sanitário'?", a: ["Local para descarte de lixo sem controle","Depósito de lixo em rios","Local onde o lixo é disposto de forma controlada","Ponto de reciclagem"], c: 2 }
+      ],
+      saeb: [
+        { q: "No trecho 'A floresta chorou quando viu o desmatamento', qual figura de linguagem é usada?", a: ["Metáfora","Hipérbole","Personificação","Ironia"], c: 2 },
+        { q: "Se a passagem de ônibus custa R$ 4,50, quanto custam 4 passagens?", a: ["R$ 16,00","R$ 17,50","R$ 18,00","R$ 19,00"], c: 2 },
+        { q: "Qual a função de um texto de divulgação científica?", a: ["Convencer","Emocionar","Informar e explicar conhecimentos científicos","Contar histórias"], c: 2 },
+        { q: "Qual o resultado de $500 - 150 + 50$?", a: ["300","400","500","600"], c: 1 },
+        { q: "Um artigo de opinião tem como principal característica a defesa de um(a):", a: ["Fato","Tese ou ponto de vista","Narrativa longa","Descrição de paisagem"], c: 1 },
+        { q: "Se um trem viaja a $60 \\text{km/h}$, quanto tempo leva para percorrer $180 \\text{km}$?", a: ["1h","2h","3h","4h"], c: 2 },
+        { q: "Qual o principal objetivo do gênero 'infográfico'?", a: ["Fazer piadas","Mudar a opinião do leitor","Apresentar informações complexas de forma visual","Criar suspense"], c: 2 },
+        { q: "Qual a probabilidade de tirar um número ímpar em um dado de 6 faces?", a: ["$1/6$","$1/3$","$1/2$","$2/3$"], c: 2 },
+        { q: "Em 'o carro **velho** quebrou', a palavra em negrito funciona como:", a: ["Substantivo","Verbo","Advérbio","Adjetivo"], c: 3 },
+        { q: "Qual a melhor unidade para medir a distância entre São Paulo e Rio de Janeiro?", a: ["Metro","Centímetro","Quilômetro","Milímetro"], c: 2 },
+        { q: "O que significa 'interpretar' um texto?", a: ["Apenas ler as palavras","Copiar o texto","Atribuir significado ao texto e suas intenções","Ignorar o título"], c: 2 },
+        { q: "Qual é o volume de um cubo com lado 3?", a: ["9","18","27","81"], c: 2 },
+        { q: "O que é um texto 'multimodal'?", a: ["Que tem som","Que usa apenas escrita","Que combina diferentes modos (texto, imagem, áudio)","Que fala sobre vários assuntos"], c: 2 },
+        { q: "Se um desconto de 10% é aplicado a um produto de R$ 100, qual o preço final?", a: ["R$ 10","R$ 90","R$ 110","R$ 80"], c: 1 },
+        { q: "Identifique o verbo no imperativo na frase:", a: ["Ele correu.","Você estudará.","Leia o livro!","Nós comemos."], c: 2 },
+        { q: "Qual o resultado da operação $4,5 + 2,5 - 1$?", a: ["5","6","7","8"], c: 1 },
+        { q: "No calendário, um trimestre tem quantos meses?", a: ["2","3","4","6"], c: 1 }
+      ],
+      neurociencia: [
+        { q: "Qual é a unidade básica funcional do sistema nervoso?", a: ["Axônio","Dendrito","Neurônio","Glândula"], c: 2 },
+        { q: "O que é a sinapse?", a: ["Uma célula de apoio","A conexão entre dois neurônios","O centro de memória do cérebro","Um tipo de hormônio"], c: 1 },
+        { q: "Qual lobo do cérebro é principalmente responsável pela visão?", a: ["Frontal","Temporal","Parietal","Occipital"], c: 3 },
+        { q: "Qual estrutura cerebral está envolvida na formação de novas memórias?", a: ["Amígdala","Hipocampo","Cerebelo","Tronco encefálico"], c: 1 },
+        { q: "Qual neurotransmissor está associado à sensação de prazer e recompensa?", a: ["Serotonina","GABA","Dopamina","Adrenalina"], c: 2 },
+        { q: "Qual parte do sistema nervoso é responsável pelos reflexos rápidos?", a: ["Cérebro","Medula espinhal","Cerebelo","Hipotálamo"], c: 1 },
+        { q: "O que é plasticidade cerebral?", a: ["Capacidade de regeneração óssea","Rigidez das membranas celulares","Capacidade do cérebro de se reorganizar e formar novas conexões","Processo de envelhecimento neural"], c: 2 },
+        { q: "Qual hemisfério cerebral controla o lado direito do corpo?", a: ["Direito","Esquerdo","Ambos","Nenhum"], c: 1 },
+        { q: "Qual doença neurodegenerativa é caracterizada pela perda de memória progressiva?", a: ["Mal de Parkinson","Esclerose Múltipla","Mal de Alzheimer","Epilepsia"], c: 2 },
+        { q: "A mielina tem a função de:", a: ["Alimentar o neurônio","Acelerar a transmissão do impulso nervoso","Conectar neurônios","Controlar o apetite"], c: 1 },
+        { q: "Qual o principal órgão responsável pelo controle da emoção?", a: ["Córtex frontal","Cerebelo","Amígdala","Tálamo"], c: 2 },
+        { q: "O que é um 'potencial de ação'?", a: ["Repouso do neurônio","A mensagem elétrica transmitida pelo neurônio","Dormir","Ondas cerebrais de sono"], c: 1 },
+        { q: "O que regula a temperatura corporal, sede e fome no cérebro?", a: ["Ponte","Hipófise","Hipotálamo","Bulbo"], c: 2 },
+        { q: "Onde ocorre o processamento inicial da audição?", a: ["Lobo Frontal","Lobo Temporal","Lobo Parietal","Cerebelo"], c: 1 },
+        { q: "Qual parte do cérebro coordena o equilíbrio e o movimento fino?", a: ["Tronco encefálico","Cerebelo","Lobo parietal","Corpo caloso"], c: 1 },
+        { q: "O que o $\\text{E}\\text{E}\\text{G}$ (Eletroencefalograma) mede?", a: ["Fluxo sanguíneo","Atividade elétrica do cérebro","Estrutura do cérebro","Pressão intracraniana"], c: 1 },
+        { q: "A área de Broca está relacionada a qual função?", a: ["Memória","Emoção","Linguagem e fala","Visão espacial"], c: 2 }
+      ],
+      espaco: [
+        { q: "Qual o nome da nossa galáxia?", a: ["Andrômeda","Nebulosa de Órion","Via Láctea","Grande Nuvem de Magalhães"], c: 2 },
+        { q: "Qual o corpo celeste com a maior massa no nosso Sistema Solar?", a: ["Terra","Júpiter","Sol","Saturno"], c: 2 },
+        { q: "O que é um Buraco Negro?", a: ["Uma estrela fria","Uma região do espaço com gravidade tão intensa que nada escapa","Um planeta gasoso","Uma galáxia escura"], c: 1 },
+        { q: "Qual planeta é conhecido como a 'Estrela d'Alva'?", a: ["Marte","Vênus","Mercúrio","Urano"], c: 1 },
+        { q: "O Big Bang é a teoria sobre:", a: ["O fim do universo","A origem do universo","A formação da Lua","A queda de um asteroide"], c: 1 },
+        { q: "O que são as 'estrelas cadentes' que vemos no céu?", a: ["Cometas se desintegrando","Fragmentos de asteroides (meteoroides) entrando na atmosfera","Nova explosão estelar","Luz de satélites"], c: 1 },
+        { q: "Qual a força que mantém os planetas em órbita do Sol?", a: ["Eletromagnetismo","Gravidade","Força Nuclear","Força Centrífuga"], c: 1 },
+        { q: "Qual é o maior planeta do Sistema Solar?", a: ["Saturno","Netuno","Júpiter","Urano"], c: 2 },
+        { q: "Onde fica o Cinturão de Asteroides?", a: ["Entre Marte e Júpiter","Entre Júpiter e Saturno","Além de Netuno","Entre Terra e Vênus"], c: 0 },
+        { q: "O que é uma supernova?", a: ["Estrela muito pequena","O nascimento de uma estrela","A explosão violenta de uma estrela massiva","Uma estrela que mudou de cor"], c: 2 },
+        { q: "A Lua é o satélite natural de qual planeta?", a: ["Marte","Vênus","Terra","Júpiter"], c: 2 },
+        { q: "Qual o telescópio espacial mais famoso, lançado em 1990?", a: ["James Webb","Hubble","Kepler","Chandra"], c: 1 },
+        { q: "Qual o processo que gera energia no Sol?", a: ["Combustão","Fissão nuclear","Fusão nuclear","Reação química"], c: 2 },
+        { q: "Quanto tempo a luz do Sol leva para chegar na Terra (aproximadamente)?", a: ["1 segundo","8 minutos","8 horas","1 dia"], c: 1 },
+        { q: "O que significa o termo $\\text{A}\\text{U}$ (Unidade Astronômica)?", a: ["Distância Terra-Lua","Distância Terra-Sol","Distância Terra-Marte","Distância Sol-Júpiter"], c: 1 },
+        { q: "Qual o planeta famoso por seus anéis visíveis?", a: ["Júpiter","Urano","Netuno","Saturno"], c: 3 },
+        { q: "O que é uma 'Nebulosa'?", a: ["Um tipo de estrela anã","Uma nuvem gigante de gás e poeira no espaço","Um aglomerado de galáxias","Um cometa"], c: 1 }
+      ]
+    };
+
+    const conteudos = {
+      fundamental: gerarFundamental(),
+      neuro: gerarNeuro(),
+      espaco: gerarEspaco(),
+      professor: gerarProfessor()
+    };
+
+    function mostrarSecao(id) {
+      mainContent.innerHTML = conteudos[id];
+      animarImagens();
+    }
+
+    // ---------- ENSINO FUNDAMENTAL ----------
+    function gerarFundamental() {
+      let html = `
+        <section class="fundamental" style="padding:40px;animation:fadeSlide 0.7s ease;">
+          <h2 style="color:#00d9ff;text-align:center;margin-bottom:20px;">Ensino Fundamental</h2>
+          <div class="anos" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px;">
+      `;
+      for (let i = 3; i <= 9; i++) {
+        html += `<button class="ano-btn" onclick="mostrarAno(${i})" 
+        style="border:2px solid #00d9ff;background:transparent;color:#00d9ff;padding:10px 18px;border-radius:10px;cursor:pointer;transition:0.3s;">
+        ${i}º Ano</button>`;
+      }
+      html += `</div><div id="conteudoAno"></div></section>`;
+      return html;
+    }
+
+    function mostrarAno(ano) {
+      const area = document.getElementById('conteudoAno');
+      area.innerHTML = gerarConteudoAno(ano);
+    }
+
+    function gerarConteudoAno(ano) {
+      const cores = {
+        portugues: "#ff4d6d",
+        matematica: "#00e1ff",
+        ciencias: "#4aff4a",
+        historia: "#ffb84d",
+        geografia: "#ffaaee",
+        obmep: "#ff0077",
+        olitef: "#00cc99",
+        saeb: "#9966ff"
+      };
+      const materias = ['portugues', 'matematica', 'ciencias', 'historia', 'geografia', 'obmep', 'olitef', 'saeb'];
+      
+      let html = `<h3 style="color:#00d9ff;text-align:center;">${ano}º Ano</h3><div class="materias" 
+      style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px;">`;
+      
+      materias.forEach(nome => {
+        const cor = cores[nome];
+        const nomeFormatado = nome.toUpperCase(); 
+
+        html += `<button style="border:2px solid ${cor};color:${cor};background:transparent;
+        padding:10px 16px;border-radius:10px;cursor:pointer;transition:0.3s;"
+        onmouseover="this.style.background='${cor}';this.style.color='#000';"
+        onmouseout="this.style.background='transparent';this.style.color='${cor}';"
+        onclick="abrirMateria('${nome}','${ano}','${cor}')">${nomeFormatado}</button>`;
+      });
+
+      html += `</div><div id="conteudoMateria" style="margin-top:30px;"></div>`;
+      return html;
+    }
+
+    function abrirMateria(nome, ano, cor) {
+      const area = document.getElementById('conteudoMateria') || document.getElementById('mainContent');
+      const totalPerguntas = perguntasQuiz[nome] ? perguntasQuiz[nome].length : 0;
+      
+      let descricao = `Prepare-se para exames de rotina. Responda às ${totalPerguntas} questões e veja seu desempenho.`;
+
+      if (nome === 'obmep') {
+        descricao = `Prepare-se para a <b>Olimpíada Brasileira de Matemática das Escolas Públicas</b>. Questões de raciocínio lógico.`;
+      } else if (nome === 'olitef') {
+        descricao = `Treine para a <b>Olimpíada de Meio Ambiente e Tecnologia</b>. Foco em sustentabilidade e ciências.`;
+      } else if (nome === 'saeb') {
+        descricao = `Simulado para o <b>Sistema de Avaliação da Educação Básica</b>. Foco em Português e Matemática.`;
+      } else if (nome === 'neurociencia') {
+        descricao = `Teste seu conhecimento sobre o <b>cérebro, neurônios e processos de aprendizagem</b>.`;
+      } else if (nome === 'espaco') {
+        descricao = `Embarque nesta missão! Responda perguntas sobre <b>planetas, galáxias e Buracos Negros</b>.`;
+      } else {
+        // Matérias normais (Português, Matemática, etc.)
+        descricao = `Teste seus conhecimentos em ${nome.toUpperCase()}.`;
+      }
+
+      area.innerHTML = `
+        <div style="border:2px solid ${cor};padding:20px;border-radius:20px;">
+          <h3 style="color:${cor};text-align:center;">${nome.toUpperCase()} – ${ano !== 'Geral' ? ano + 'º Ano' : 'Conhecimento Geral'}</h3>
+          <p style="margin:15px 0;">${descricao} (Total: ${totalPerguntas} questões)</p>
+          ${gerarQuiz(nome, cor)}
+        </div>`;
+    }
+
+    // ---------- QUIZ ----------
+    function gerarQuiz(materia, cor) {
+      const quiz = perguntasQuiz[materia] || [];
+      let html = `<div style="margin-top:20px;">`;
+      quiz.forEach((p, i) => {
+        html += `<div style="margin-bottom:20px;">
+          <p style="color:${cor};font-weight:600;">${i+1}. ${p.q}</p>`;
+        p.a.forEach((alt, j) => {
+          html += `<label style="display:block;margin:5px 0;">
+          <input type="radio" name="q${i}" value="${j}" style="accent-color:${cor};margin-right:6px;"> ${alt}</label>`;
+        });
+        html += `</div>`;
+      });
+      html += `<button onclick="verificarQuiz('${materia}','${cor}')" 
+        style="background:${cor};color:#000;padding:10px 16px;border:none;border-radius:10px;cursor:pointer;">Verificar</button>
+        <p id="resultadoQuiz" style="margin-top:15px;font-weight:bold;"></p></div>`;
+      return html;
+    }
+    
+    // ---------- NEUROCIÊNCIA (AGORA COM BOTÃO PARA QUIZ) ----------
+    function gerarNeuro() {
+      const cor = "#00d9ff"; // Cor principal da seção Neurociência
+      return `
+        <section style="padding:40px;animation:fadeSlide 1s ease;">
+          <h2 style="color:${cor};text-align:center;">Neurociência</h2>
+          <p style="margin-top:15px;text-align:center;">
+            Explore como o cérebro processa informações, aprende e reage a estímulos. 
+          </p>
+          <div style="display:flex;justify-content:center;margin-top:30px;">
+            <button onclick="abrirMateria('neurociencia','Geral','${cor}')"
+              style="border:2px solid ${cor};color:${cor};background:transparent;padding:15px 30px;border-radius:20px;cursor:pointer;font-size:1.1em;transition:0.3s;"
+              onmouseover="this.style.background='${cor}';this.style.color='#000';"
+              onmouseout="this.style.background='transparent';this.style.color='${cor}';">
+              Iniciar Quiz Neurociência
+            </button>
+          </div>
+          <div id="conteudoMateria" style="margin-top:30px;"></div>
+          <div id="neurons" style="display:flex;justify-content:center;gap:30px;margin-top:40px;pointer-events:none;">
+            ${[...Array(5)].map(()=>`<div class="neuron" style="width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#00d9ff,#004466);box-shadow:0 0 30px #00d9ff;transition:0.3s;pointer-events:auto;"></div>`).join('')}
+          </div>
+          <p style="margin-top:30px;text-align:center;color:#00baff;">Mova o mouse sobre os neurônios para simular sinapses!</p>
+        </section>`;
+    }
+
+    function animarImagens() {
+      document.querySelectorAll('.neuron').forEach(n=>{
+        n.onmouseover=()=>n.style.boxShadow="0 0 60px #00ffff,0 0 120px #00ffff";
+        n.onmouseout=()=>n.style.boxShadow="0 0 30px #00d9ff";
+      });
+      document.querySelectorAll('.planet').forEach(p=>{
+        p.onmouseover=()=>p.style.transform="scale(1.1)";
+        p.onmouseout=()=>p.style.transform="scale(1)";
+      });
+    }
+
+    // ---------- ESPAÇO (AGORA COM BOTÃO PARA QUIZ) ----------
+    function gerarEspaco() {
+      const cor = "#00d9ff"; // Cor principal da seção Espaço
+      return `
+        <section style="padding:40px;animation:fadeSlide 1s ease;">
+          <h2 style="color:${cor};text-align:center;">O Espaço</h2>
+          <p style="text-align:center;margin-top:15px;">Descubra galáxias, buracos negros e os mistérios do universo!</p>
+          <div style="display:flex;justify-content:center;margin-top:30px;">
+            <button onclick="abrirMateria('espaco','Geral','${cor}')"
+              style="border:2px solid ${cor};color:${cor};background:transparent;padding:15px 30px;border-radius:20px;cursor:pointer;font-size:1.1em;transition:0.3s;"
+              onmouseover="this.style.background='${cor}';this.style.color='#000';"
+              onmouseout="this.style.background='transparent';this.style.color='${cor}';">
+              Iniciar Quiz Astronômico
+            </button>
+          </div>
+          <div id="conteudoMateria" style="margin-top:30px;"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:40px;">
+            <div class="planet" style="width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#555,#000);box-shadow:0 0 40px #00d9ff;transition:0.3s;"></div>
+            <div class="planet" style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#003,#000);box-shadow:0 0 60px #00baff;transition:0.3s;"></div>
+            <div class="planet" style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#220044,#000);box-shadow:0 0 80px #00ffff;transition:0.3s;"></div>
+          </div>
+          <p style="margin-top:30px;text-align:center;color:#00baff;">Passe o mouse nos corpos celestes para vê-los interagir!</p>
+        </section>`;
+    }
+
+    // ---------- ÁREA DO PROFESSOR (COM VALIDAÇÃO OBRIGATÓRIA DE NOME E EMAIL) ----------
+    function gerarProfessor() {
+      return `
+        <section style="padding:40px;animation:fadeSlide 1s ease;">
+          <h2 style="color:#00d9ff;text-align:center;">Área do Professor</h2>
+          <p style="text-align:center;margin-top:10px;">Espaço para compartilhar ideias e criar aulas interativas.</p>
+          <form style="margin-top:30px;max-width:500px;margin-inline:auto;display:flex;flex-direction:column;gap:15px;">
+            <input type="text" id="profNome" placeholder="Nome do Professor (Obrigatório)" required style="padding:10px;border-radius:10px;border:none;">
+            <input type="email" id="profEmail" placeholder="Email (Obrigatório)" required style="padding:10px;border-radius:10px;border:none;">
+            <textarea id="profIdeia" placeholder="Ideia de aula, recurso ou atividade..." rows="4" style="padding:10px;border-radius:10px;border:none;"></textarea>
+            <button type="button" onclick="enviarIdeia()" 
+              style="background:#00d9ff;color:#000;padding:10px;border:none;border-radius:10px;cursor:pointer;">Enviar Ideia</button>
+          </form>
+          <p id="msgEnvio" style="text-align:center;margin-top:15px;font-weight:bold;"></p>
+        </section>`;
+    }
+
+    // MODIFICAÇÃO: Validação e envio de email (mailto)
+    function enviarIdeia() {
+      const nome = document.getElementById('profNome').value.trim();
+      const email = document.getElementById('profEmail').value.trim();
+      const ideia = document.getElementById('profIdeia').value.trim();
+      const msgEnvio = document.getElementById('msgEnvio');
+      const emailDestino = "edvaniacy@gmail.com";
+
+      if (!nome) {
+        msgEnvio.style.color = "#ff4d6d"; // Cor de erro
+        msgEnvio.textContent = "Por favor, preencha o Nome do Professor.";
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        msgEnvio.style.color = "#ff4d6d"; // Cor de erro
+        msgEnvio.textContent = "Por favor, preencha um Email válido.";
+        return;
+      }
+      if (!ideia) {
+        msgEnvio.style.color = "#ff4d6d"; // Cor de erro
+        msgEnvio.textContent = "Você precisa escrever sua ideia para enviar!";
+        return;
+      }
+
+      // Prepara o corpo do email
+      const corpoEmail = 
+        `Nome: ${encodeURIComponent(nome)}\n` +
+        `Email: ${encodeURIComponent(email)}\n\n` +
+        `Ideia:\n${encodeURIComponent(ideia)}`;
+      
+      const assunto = encodeURIComponent(`Nova Ideia de Aula de ${nome} - NeoStudios`);
+      
+      const mailtoLink = `mailto:${emailDestino}?subject=${assunto}&body=${corpoEmail}`;
+
+      // Exibe a mensagem de sucesso e tenta abrir o cliente de email
+      msgEnvio.style.color = "#00ffcc"; // Cor de sucesso
+      msgEnvio.textContent = "Ideia enviada com sucesso! O cliente de e-mail será aberto para confirmação.";
+      
+      // Abre a janela mailto
+      window.location.href = mailtoLink;
+    }
+
+    // inicia com o ensino fundamental
+    mostrarSecao('fundamental');
+  </script>
+  <script>
+    /* --------------------------------------------------------
+      PARTE 3 – ANIMAÇÕES E EFEITOS AVANÇADOS
+      -------------------------------------------------------- */
+
+    // Efeito de fundo com partículas (simulação)
+    const canvas = document.createElement('canvas');
+    canvas.id = 'particleCanvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.zIndex = '-1';
+    canvas.style.background = 'radial-gradient(circle at bottom,#000010,#000000)';
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 1,
+          dx: (Math.random() - 0.5) * 0.6,
+          dy: (Math.random() - 0.5) * 0.6,
+          color: `rgba(0,${150 + Math.random()*100},255,${0.3 + Math.random()*0.7})`
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    initParticles();
+    drawParticles();
+
+    /* ---------- ÁTOMOS INTERATIVOS ---------- */
+    const atomSection = document.createElement('section');
+    atomSection.style.padding = '60px';
+    atomSection.style.textAlign = 'center';
+    atomSection.style.color = '#00d9ff';
+    atomSection.innerHTML = `
+      <h2 style="margin-bottom:20px;">Mundo Atômico</h2>
+      <p>Veja como os elétrons orbitam o núcleo. Passe o mouse para acelerar!</p>
+      <div id="atom" style="margin:40px auto;width:200px;height:200px;position:relative;">
+        <div class="nucleus" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+          width:30px;height:30px;border-radius:50%;background:#00d9ff;box-shadow:0 0 20px #00d9ff;"></div>
+        <div class="orbit orbit1"></div>
+        <div class="orbit orbit2"></div>
+        <div class="orbit orbit3"></div>
+      </div>
+      <p style="margin-top:30px;">Tudo ao nosso redor é formado por átomos – cada um com seu próprio “sistema solar”!</p>
+    `;
+    document.body.appendChild(atomSection);
+
+    const atom = document.getElementById('atom');
+    atom.onmouseover = () => document.querySelectorAll('.orbit').forEach(o=>o.style.animationDuration='3s');
+    atom.onmouseout  = () => document.querySelectorAll('.orbit').forEach(o=>o.style.animationDuration='8s');
+
+    /* ---------- EFEITO DE ROLAGEM ---------- */
+    window.addEventListener('scroll', ()=>{
+      const logo = document.querySelector('.logo'); 
+      if (logo) logo.style.textShadow = `0 0 ${Math.min(80, window.scrollY/5)}px #00d9ff`;
+    });
+  </script>
+  <script>
+    /* --------------------------------------------------------
+      PARTE 4 – INTERATIVIDADE AVANÇADA E SISTEMAS 
+      -------------------------------------------------------- */
+
+    /* ---------- SOM AMBIENTE ---------- */
+    const bgAudio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_9b4b7df28e.mp3");
+    bgAudio.loop = true;
+    bgAudio.volume = 0.3;
+    document.addEventListener("click", () => {
+      if (bgAudio.paused) bgAudio.play().catch(()=>{});
+    }, { once: true });
+
+    /* ---------- SALVAR QUIZ LOCAL (USANDO NOVA ESTRUTURA) ---------- */
+    function verificarQuiz(materia, cor) {
+      // Obtém as respostas corretas do objeto global perguntasQuiz
+      const respostasCorretas = perguntasQuiz[materia].map(p => p.c);
+      let acertos = 0;
+      respostasCorretas.forEach((certa, i) => {
+        const marcada = document.querySelector(`input[name=q${i}]:checked`);
+        if (marcada && Number(marcada.value) === certa) acertos++;
+      });
+      const total = respostasCorretas.length;
+      const resultado = { acertos, total, data: new Date().toLocaleString() };
+      localStorage.setItem(`quiz_${materia}`, JSON.stringify(resultado));
+
+      const res = document.getElementById('resultadoQuiz');
+      res.style.color = cor;
+      res.innerHTML = `Você acertou ${acertos}/${total}! Progresso salvo automaticamente.`;
+
+      // feedback automático
+      if (acertos === total) {
+        res.innerHTML += `<br><span style="color:#00ffcc;">Excelente! Você dominou ${materia.toUpperCase().replace('CIENCIA', 'CIÊNCIA')}!</span>`;
+      } else if (acertos >= total * 0.75) {
+        res.innerHTML += `<br><span style="color:#00ffcc;">Ótimo! Quase lá no ${materia.toUpperCase().replace('CIENCIA', 'CIÊNCIA')}.</span>`;
+      } else if (acertos >= total / 2) {
+        res.innerHTML += `<br><span style="color:#00ffcc;">Muito bom! Continue praticando ${materia.toUpperCase().replace('CIENCIA', 'CIÊNCIA')}.</span>`;
+      } else {
+        res.innerHTML += `<br><span style="color:#ff4d6d;">Revise o conteúdo e tente novamente!</span>`;
+      }
+    }
+
+    /* ---------- SISTEMA DE COMENTÁRIOS (MODIFICADO COM NOME OBRIGATÓRIO) ---------- */
+    const comentarios = document.createElement('section');
+    comentarios.style.padding = '60px 20px';
+    comentarios.style.textAlign = 'center';
+    comentarios.style.color = '#00d9ff';
+    comentarios.innerHTML = `
+      <h2>💬 Comentários dos Estudantes</h2>
+      <p>Deixe sua opinião ou dúvida abaixo:</p>
+      <div style="max-width:500px; margin:20px auto; display:flex; gap:10px;">
+        <input type="text" id="comentarioNome" placeholder="Seu Nome (Obrigatório)" required style="padding:10px; border-radius:10px; border:none; flex-grow:1;">
+      </div>
+      <textarea id="comentarioTexto" placeholder="Escreva algo..." rows="3"
+        style="width:80%;max-width:500px;padding:10px;border-radius:10px;margin-top:10px;border:none;"></textarea><br>
+      <button onclick="adicionarComentario()" 
+        style="background:#00d9ff;color:#000;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;margin-top:10px;">Publicar</button>
+      <div id="comentariosLista" style="margin-top:30px;max-width:600px;margin-inline:auto;text-align:left;"></div>
+    `;
+    document.body.appendChild(comentarios);
+
+    function adicionarComentario() {
+      const txt = document.getElementById('comentarioTexto');
+      const nomeInput = document.getElementById('comentarioNome');
+      const comentario = txt.value.trim();
+      const nome = nomeInput.value.trim();
+      
+      if (!nome) {
+          alert('Por favor, preencha o seu nome.');
+          nomeInput.focus();
+          return;
+      }
+
+      if (!comentario) {
+          alert('Por favor, escreva seu comentário.');
+          txt.focus();
+          return;
+      }
+
+      const lista = document.getElementById('comentariosLista');
+      const novo = document.createElement('div');
+      novo.style.background = '#001122';
+      novo.style.padding = '10px 15px';
+      novo.style.marginBottom = '10px';
+      novo.style.borderRadius = '10px';
+      
+      // Usa o nome obrigatório
+      novo.innerHTML = `<b>${nome}:</b> ${comentario}`;
+      
+      lista.prepend(novo);
+      txt.value = '';
+      nomeInput.value = ''; // Limpa o campo de nome após o envio
+    }
+
+    /* ---------- PAINEL ADMIN PROFESSOR ---------- */
+    const painel = document.createElement('section');
+    painel.style.padding = '60px 20px';
+    painel.style.textAlign = 'center';
+    painel.style.color = '#00d9ff';
+    painel.innerHTML = `
+      <h2>🧑‍🏫 Painel Administrativo – Professores</h2>
+      <p>Gerencie quizzes, ideias e progresso dos alunos.</p>
+      <button onclick="mostrarPainel()" 
+        style="background:#00d9ff;color:#000;padding:10px 20px;border:none;border-radius:10px;margin-top:20px;cursor:pointer;">Acessar Painel</button>
+      <div id="painelContent" style="margin-top:30px;"></div>
+    `;
+    document.body.appendChild(painel);
+
+    function mostrarPainel() {
+      const painelContent = document.getElementById('painelContent');
+      const chaves = Object.keys(localStorage).filter(k => k.startsWith('quiz_'));
+      if (chaves.length === 0) {
+        painelContent.innerHTML = `<p style="color:#ff4d6d;">Nenhum quiz foi resolvido ainda.</p>`;
+        return;
+      }
+      let html = `<table style="margin:auto;border-collapse:collapse;color:#00ffcc;">
+        <tr><th style="border-bottom:1px solid #00ffcc;padding:6px;">Matéria/Simulado</th>
+        <th style="border-bottom:1px solid #00ffcc;padding:6px;">Acertos</th>
+        <th style="border-bottom:1px solid #00ffcc;padding:6px;">Data</th></tr>`;
+      chaves.forEach(k=>{
+        const nome = k.replace('quiz_','').toUpperCase();
+        const {acertos,total,data} = JSON.parse(localStorage.getItem(k));
+        html += `<tr>
+          <td style="padding:6px;">${nome.replace('CIENCIA', 'CIÊNCIA')}</td>
+          <td style="padding:6px;">${acertos}/${total}</td>
+          <td style="padding:6px;">${data}</td>
+        </tr>`;
+      });
+      html += `</table>`;
+      painelContent.innerHTML = html;
+    }
+
+    /* ---------- EFEITO SONORO AO CLICAR ---------- */
+    const clickSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_2d74b7a.mp3?filename=click.mp3");
+    document.body.addEventListener('click', () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(()=>{});
+    });
+
+    /* ---------- FINALIZAÇÃO ---------- */
+    console.log("%cNeoStudios Portal 2025 - Carregado com sucesso!", "color:#00d9ff;font-weight:bold;");
+  </script>
+</body>
+</html>
